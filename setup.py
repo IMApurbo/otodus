@@ -18,9 +18,9 @@ setup(
     },
     packages=find_packages(),
     package_data={
-        "otodus": ["prompts/*.txt"],  # ← This packs all .txt files in prompts/
+        "otodus": ["prompts/*.txt"], 
     },
-    include_package_data=True,  # Ensures package_data is respected
+    include_package_data=True, 
     install_requires=[
         "Flask>=2.0.0",
         "requests>=2.28.0",
@@ -43,7 +43,7 @@ setup(
     python_requires=">=3.8",
     entry_points={
         "console_scripts": [
-            "otodus = otodus.otodus:main",  # Correct path
+            "otodus = otodus.otodus:main", 
         ],
     },
     license="MIT",
