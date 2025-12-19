@@ -1,166 +1,101 @@
-# AI Agent Pentesting Framework – Automated Edition
+# Otodus – The Megalodon of Automated Pentesting
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Framework](https://img.shields.io/badge/Framework-Flask-green.svg)](https://flask.palletsprojects.com/)
 
-**Author:** IMApurbo  
-**Version:** 1.0  
-**Release Date:** December 2025  
+**Author:** AKM Korishee Apurbo (IMApurbo)  
+**Version:** 1.0.1  
+**Release Date:** December 2025
 
 ---
 
 ## Overview
 
-**AI Agent Pentesting Framework – Automated Edition** is a fully automated, AI-driven web application security testing platform designed for bug bounty hunters, security researchers, and red-team professionals.
+**Otodus** is a fully automated, AI-driven web application security testing platform designed for bug bounty hunters, security researchers, and red-team professionals.
 
-The framework orchestrates multiple intelligent agents to perform reconnaissance, crawling, vulnerability classification, payload generation, exploitation attempts, and verification—delivering actionable findings through a modern web interface.
+It orchestrates intelligent AI agents to perform:
+- Reconnaissance
+- Deep endpoint crawling
+- Vulnerability classification
+- Payload generation & testing
+- True-positive verification
 
-The system prioritizes **accuracy, safety, reproducibility, and authorized testing**.
+All delivered through a modern, real-time web dashboard.
+
+**Powered by GPT-4o-mini** via Puter AI API – safe, accurate, and ethical by design.
 
 ---
 
-## Key Capabilities
+## Key Features
 
 ### Automated Reconnaissance
-- Subdomain enumeration using `subfinder` and `gobuster`
-- Live host discovery via `httpx`
-- DNS and HTTP/HTTPS reachability validation
+- Subdomain enumeration with `subfinder` + `gobuster`
+- Live host filtering with `httpx`
+- DNS & HTTP/HTTPS reachability validation
 
 ### Intelligent Crawling
 - Deep endpoint discovery using **CrawlerX**
-- Automatic endpoint normalization and deduplication
+- Automatic deduplication & normalization
 
-### AI-Driven Security Analysis
-Powered by AI agents using **GPT-4o-mini** via :contentReference[oaicite:0]{index=0} API:
+### AI-Driven Analysis
+Four specialized agents:
+- **Planner Agent** – Creates targeted testing strategy
+- **Classification Agent** – Maps endpoints to vulnerability types
+- **Exploit Agent** – Generates safe, context-aware payloads
+- **Verification Agent** – Confirms findings with evidence
 
-- **Planner Agent** – Builds a structured attack strategy
-- **Classification Agent** – Maps endpoints to likely vulnerability classes
-- **Exploit Agent** – Generates and executes context-aware payloads
-- **Verification Agent** – Confirms true positives with evidence
+### Web Dashboard
+- Real-time logs (AI reasoning, system, vulnerabilities)
+- Live vulnerability panel with severity badges
+- Scan progress bar & stage tracking
+- One-click Markdown report download
 
-### Web-Based Interface
-- Real-time execution and AI reasoning logs
-- Live vulnerability findings panel
-- Scan progress tracking
-- One-click Markdown report generation
-
-### Safety Controls
-- Non-destructive payloads
-- Limited testing scope for controlled execution
-- Manual scan termination at any time
-
----
-
-## Architecture Overview
-
-```
-
-User Input
-↓
-Reconnaissance
-↓
-CrawlerX Endpoint Discovery
-↓
-AI Planning & Classification
-↓
-Payload Generation & Testing
-↓
-Verification & Reporting
-
-````
+### Safety & Control
+- Non-destructive payloads only
+- Manual scan stop at any time
+- Designed for authorized testing only
 
 ---
 
 ## Installation
 
-### System Requirements
+### Requirements
+- Linux, macOS (or Windows)
+- Python 3.8+
+- Internet access (for AI API)
 
-- Linux or macOS
-- Python 3.8 or higher
-- Go (for reconnaissance utilities)
-- Internet access for AI API integration
-
----
-
-### Step 1: Install External Reconnaissance Tools
-
+### Step 1: Install External Recon Tools (optional but recommended)
 ```bash
+# Subfinder & httpx (Go tools)
 go install github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 go install github.com/projectdiscovery/httpx/cmd/httpx@latest
-````
 
-Install `gobuster` using your system package manager:
-
-```bash
-# Debian / Ubuntu
+# Gobuster
+# Debian/Ubuntu
 sudo apt install gobuster
-
 # macOS
 brew install gobuster
+# Or use Docker images if preferred
 ```
+
+### Step 2: Install Otodus
+```bash
+pip install otodus
+```
+
+**CrawlerX is automatically installed** as a dependency.
 
 ---
 
-### Step 2: Create Dedicated Virtual Environment for CrawlerX
-
-The framework **requires CrawlerX to be installed in a fixed location**:
-
-```
-~/myenv/bin/crawlerx
-```
-
-Create a Python virtual environment in your home directory:
+## Running Otodus
 
 ```bash
-cd ~
-python3 -m venv myenv
-source ~/myenv/bin/activate
+# Start the dashboard
+otodus
 ```
 
-Install **CrawlerX** inside this environment:
-
-```bash
-pip install crawlerx
-```
-
-Verify installation:
-
-```bash
-which crawlerx
-# Expected output:
-# /home/<user>/myenv/bin/crawlerx
-```
-
-> ⚠ **Important**
-> Do **not** install CrawlerX system-wide.
-> The framework executes CrawlerX using its absolute path and expects it at `~/myenv/bin/crawlerx`.
-
----
-
-### Step 3: Install the Framework
-
-```bash
-git clone https://github.com/IMApurbo/ai-agent-pentest-auto.git
-cd ai-agent-pentest-auto
-```
-
-Create the prompts directory:
-
-```bash
-mkdir prompts
-```
-
----
-
-### Step 4: Run the Application
-
-```bash
-python3 app.py
-```
-
-Access the web interface:
-
+Open your browser:
 ```
 http://localhost:5000
 ```
@@ -169,103 +104,84 @@ http://localhost:5000
 
 ## Authentication
 
-The framework uses the **Puter AI API** for AI agent intelligence.
+The tool uses **Puter AI API** (GPT-4o-mini).
 
-1. Register or log in at [https://puter.com](https://puter.com)
-2. Generate an API token
-3. Paste the token into the web interface and save
-
-> The token is stored locally in `auth_token.txt` (excluded from version control).
+> The token is stored securely in your user config directory:  
+> - Linux/macOS: `~/.config/otodus/auth_token.txt`  
+> - Windows: `C:\Users\<username>\AppData\Roaming\otodus\auth_token.txt`
 
 ---
 
-## Directory Structure
+## Usage
 
-```
-.
-├── app.py                  # Application entry point
-├── auth_token.txt          # API token (gitignored)
-├── prompts/                # Vulnerability prompt templates
-├── bounty_workspace/
-│   ├── recon/              # Reconnaissance output
-│   ├── scans/              # CrawlerX results
-│   ├── endpoints/          # Parsed endpoints
-│   ├── vulnerabilities/   # Verified findings
-│   └── reports/            # Generated reports
-└── README.md
-```
-
----
-
-## Usage Workflow
-
-1. Enter a target domain (e.g., `example.com`)
+1. Enter target domain (e.g., `testphp.vulnweb.com`)
 2. Click **Start Auto Scan**
-3. Monitor real-time execution and AI decisions
-4. Download the final Markdown report upon completion
+3. Watch real-time progress, AI reasoning, and findings
+4. Download the final Markdown report when finished
+
+---
+
+## Directory Structure (after install)
+
+```
+site-packages/otodus/
+├── otodus/
+│   ├── __init__.py
+│   ├── otodus.py
+│   └── prompts/              # Built-in prompt templates
+│       ├── sql_injection.txt
+│       ├── xss_reflected.txt
+│       ├── idor.txt
+│       └── ...
+└── bounty_workspace/         # Created at runtime (current dir)
+    ├── recon/
+    ├── scans/
+    ├── endpoints/
+    ├── vulnerabilities/
+    └── reports/
+```
 
 ---
 
 ## Customization
 
-* Add new vulnerability types by creating `.txt` prompt files in `prompts/`
-* Modify scan limits and logic in `AgentOrchestrator.run()`
-* Extend or replace AI agents with custom logic
+- Add new vulnerability types by creating `.txt` files in your local `prompts/` folder (overrides built-in prompts)
+- Modify scan limits in `AgentOrchestrator.run()`
+- Extend AI agents with custom logic
 
 ---
 
 ## Dependencies
 
-### Python Libraries
+### Python
+- Flask
+- requests
+- crawlerx
+- platformdirs (for secure config storage)
 
-* Flask
-* `requests`
-* Standard Python libraries
-
-### External Tools
-
-* `subfinder`
-* `httpx`
-* `gobuster`
-* `crawlerx`
+### External (optional)
+- subfinder
+- gobuster
+- httpx
 
 ---
 
-## Runtime Assumptions
+## Legal & Ethical Notice
 
-* CrawlerX binary path: `~/myenv/bin/crawlerx`
-* Virtual environment activation is **not required at runtime**
-* The framework executes CrawlerX via absolute path
-
----
-
-## Legal Notice
-
-⚠ **Authorized Use Only**
+**Authorized Use Only**
 
 This tool is intended strictly for:
-
-* Systems you own
-* Systems for which you have explicit written authorization
+- Systems you own
+- Systems you have explicit written permission to test
 
 Unauthorized testing is illegal and unethical.
 
 ---
 
-## License
+## ⭐ Credits
 
-This project is licensed under the MIT License.
-See the `LICENSE` file for details.
-
----
-
-## Disclaimer
-
-This software is provided **“as is”**, without warranty of any kind.
-The author assumes no responsibility for misuse, damage, or legal consequences arising from improper use.
+**Created by:** [IMApurbo](https://github.com/imapurbo)
 
 ---
-
-**Ethical Hacking First. Always.**
-— IMApurbo
-
+## 📃 License
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
