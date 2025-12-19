@@ -5,7 +5,7 @@ with open("README.md", "r", encoding="utf-8") as fh:
 
 setup(
     name="otodus",
-    version="1.0.1",
+    version="1.0.2",
     author="AKM Korishee Apurbo",
     author_email="bandinvisible8@gmail.com",
     description="Otodus - The Megalodon of Automated Pentesting with AI Agents",
