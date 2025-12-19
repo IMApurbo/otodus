@@ -75,7 +75,18 @@ def save_auth_token_route():
 
 WORKSPACE = Path("./bounty_workspace")
 PROMPTS_DIR = Path(importlib.resources.files("otodus") / "prompts")
-CRAWLERX_PATH = Path.home() / "myenv" / "bin" / "crawlerx"
+# === NEW: Dynamic detection of crawlerx executable ===
+CRAWLERX_PATH = shutil.which("crawlerx")
+
+if CRAWLERX_PATH is None:
+    # Don't raise an immediate error — better to fail gracefully later with a clear message
+    CRAWLERX_PATH = None
+    print("⚠️  Warning: 'crawlerx' command not found in PATH. Crawling phase will be skipped.")
+    print("   Install it with: pip install crawlerx")
+else:
+    CRAWLERX_PATH = Path(CRAWLERX_PATH)
+    print(f"✓ Found crawlerx at: {CRAWLERX_PATH}")
+
 
 # DNS wordlist for gobuster
 DEFAULT_DNS_LIST = """www
@@ -519,28 +530,22 @@ class SubdomainEnumerator:
 # CRAWLERX INTEGRATION
 # ============================================================================
 class CrawlerXRunner:
-    """Runs CrawlerX on target"""
-   
-    def __init__(self, crawlerx_path: Path):
+    def __init__(self, crawlerx_path: Optional[Path]):
         self.crawlerx_path = crawlerx_path
-   
+
     def check_crawlerx(self) -> bool:
-        """Check if CrawlerX is available"""
-        if not self.crawlerx_path.exists():
-            log(f"❌ CrawlerX not found at {self.crawlerx_path}", "error")
-            log("Install: pip install crawlerx", "info")
+        if self.crawlerx_path is None or not self.crawlerx_path.exists():
+            log("❌ CrawlerX not found in PATH", "error")
+            log("Install with: pip install crawlerx", "info")
             return False
         return True
-   
+
     def run_crawler(self, target_url: str, output_dir: Path) -> Optional[Path]:
-        """Run CrawlerX on target URL"""
         if not self.check_crawlerx():
             return None
-       
-        reasoning_log(f"🕷️ Running CrawlerX on {target_url}", "recon")
-       
+
         cmd = [
-            str(self.crawlerx_path),
+            str(self.crawlerx_path),   # ← safe because we already checked
             "-u", target_url,
             "-o", str(output_dir)
         ]
